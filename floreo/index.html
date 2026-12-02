@@ -57,7 +57,7 @@ try {
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(12,12/camera.aspect);camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(wrap);resize();
  const start=performance.now();
  function smooth(v){v=T.MathUtils.clamp(v,0,1);return v*v*(3-2*v);} 
- function frame(now){const t=reduced?0:(now-start)/1000;progress=T.MathUtils.lerp(progress,targetOpen?1:0,reduced?1:.06);const p=T.MathUtils.clamp(progress,0,1);
+ function frame(now){const t=reduced?0:(now-start)/1000;progress=T.MathUtils.lerp(progress,targetOpen?1:0,reduced?1:.05);const p=T.MathUtils.clamp(progress,0,1);
    let flapTurn, slide, sealShown;
    if(targetOpen || p > .999){
      flapTurn=smooth((p-.12)/.40);
